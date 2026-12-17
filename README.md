@@ -3,7 +3,7 @@
 <div align="center">
 
 ![AWS S3](https://img.shields.io/badge/AWS-S3-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Production_Ready-success?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Hands--on_Lab-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
 **Professional AWS S3 Portfolio Project showcasing cloud engineering skills**
@@ -38,7 +38,7 @@
 
 ## 🎯 Overview
 
-This project demonstrates enterprise-level AWS S3 capabilities through a fully functional static website deployment. It showcases best practices in cloud architecture, security, disaster recovery, and cost optimization.
+This hands-on lab deploys a working static website on Amazon S3 and applies AWS best practices for security, disaster recovery, and cost optimization.
 
 ### What This Project Demonstrates
 
@@ -49,16 +49,17 @@ This project demonstrates enterprise-level AWS S3 capabilities through a fully f
 ✅ **DevOps Practices** - Automated deployment scripts
 ✅ **Documentation** - Comprehensive technical documentation
 
-### Project Stats
+### What Is Configured
 
-| Metric           | Value                      |
-| ---------------- | -------------------------- |
-| **Uptime SLA**   | 99.99%                     |
-| **Load Time**    | < 200ms                    |
-| **Cost Savings** | 95% vs traditional hosting |
-| **Regions**      | Multi-region deployment    |
-| **Security**     | AES-256 encryption         |
-| **Recovery**     | RPO < 15 minutes           |
+| Area             | Setup                                      |
+| ---------------- | ------------------------------------------ |
+| **Hosting**      | S3 static website endpoint                 |
+| **Availability** | S3 Standard is designed by AWS for 99.99% availability |
+| **Security**     | SSE-S3 (AES-256) encryption, bucket policy |
+| **Recovery**     | Versioning + cross-region replication      |
+| **Regions**      | Primary bucket + replica in a second region |
+| **Cost**         | Lifecycle rules: Standard → IA → Glacier   |
+| **Monitoring**   | CloudWatch metrics and access logs         |
 
 ---
 
@@ -82,17 +83,15 @@ This project demonstrates enterprise-level AWS S3 capabilities through a fully f
 ### 🔄 Disaster Recovery
 
 - **Cross-Region Replication (CRR)**: Automated data replication
-- **RPO**: < 15 minutes
-- **RTO**: < 30 minutes
-- **Automated Failover**: Ready for production
-- **Delete Marker Replication**: Complete data protection
+- **Versioning**: Restore earlier versions of any object
+- **Delete Marker Replication**: Deletes are mirrored to the replica bucket
 
 ### 💰 Cost Optimization
 
 - **Lifecycle Policies**: Automatic storage class transitions
 - **Storage Tiers**: Standard → Standard-IA → Glacier
 - **Intelligent Tiering**: Adaptive cost optimization
-- **Monthly Cost**: $3-5 (vs $60-100 traditional hosting)
+- **Monthly Cost**: A few dollars at lab scale (see [Cost Analysis](#-cost-analysis))
 
 ### 📊 Monitoring & Management
 
@@ -517,9 +516,9 @@ aws cloudtrail lookup-events --max-results 10
 
 ## 💰 Cost Analysis
 
-### Monthly Cost Breakdown
+### Estimated Monthly Cost
 
-Based on typical usage:
+An estimate based on AWS list prices (us-east-1, January 2025) and assumed lab usage, not a measured bill:
 
 ```
 Storage (50 GB):
@@ -538,15 +537,8 @@ Replication:
   • Cross-region transfer:        $0.50
   • DR storage (50 GB):           $1.15
 
-Total Monthly Cost:               ~$4.60
+Estimated Total:                  ~$4.60
 ```
-
-### Cost Comparison
-
-| Solution                  | Monthly Cost | Savings    |
-| ------------------------- | ------------ | ---------- |
-| **Traditional VPS**       | $60-100      | -          |
-| **AWS S3 (This Project)** | $3-5         | **95%** ✅ |
 
 ### Cost Optimization Tips
 
@@ -554,8 +546,8 @@ Total Monthly Cost:               ~$4.60
 
    ```json
    Day 0-30:  Standard ($0.023/GB)
-   Day 30-90: Standard-IA ($0.0125/GB) → 46% savings
-   Day 90+:   Glacier ($0.004/GB) → 83% savings
+   Day 30-90: Standard-IA ($0.0125/GB)
+   Day 90+:   Glacier ($0.004/GB)
    ```
 
 2. **Enable CloudFront** (Future enhancement)
